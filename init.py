@@ -68,4 +68,19 @@ if __name__ == "__main__":
     app = FormularioApp()
     ft.app(target=app.main, view=ft.WEB_BROWSER)
 
-    
+    # Creamos el PDF
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Arial", size=12)
+    pdf.cell(200, 10, txt="Formulario de Postulación", ln=1, align="C")
+    pdf.cell(200, 10, txt="Nombre: " + app.nombre.value, ln=1, align="L")
+    pdf.cell(200, 10, txt="Correo: " + app.correo.value, ln=1, align="L")
+    pdf.cell(200, 10, txt="Apellido: " + app.apellido.value, ln=1, align="L")
+    pdf.cell(200, 10, txt="Trabajo deseado: " + app.trabajo_dropdown.value, ln=1, align="L")
+    # Guardar PDF en archivo
+    pdf.output("postulacion.pdf")
+
+    # Abrir PDF en navegador
+    import webbrowser
+
+    webbrowser.open("postulacion.pdf")
